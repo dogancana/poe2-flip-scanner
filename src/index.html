@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="bg-void [color-scheme:dark]">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,79 +10,153 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              void: '#060606',
+              panel: '#16130f',
+              panelRaised: '#1f1a13',
+              rowHover: '#272016',
+              line: '#3a2f1e',
+              lineLight: '#5a4a2e',
+              ink: '#e9ddc2',
+              inkDim: '#a8a295',
+              inkFaint: '#6b6558',
+              gold: '#ffda4d',
+              goldBright: '#fff4b4',
+              bronze: '#b68022',
+              bronzeDark: '#815f2d',
+              sand: '#a38d6d',
+              okay: '#3ecb56',
+              bad: '#ff5a54',
+              badDim: '#ad1714',
+              skyBlue: '#43a2e6',
+            },
+            fontFamily: {
+              display: ['Cinzel', 'Georgia', 'Times New Roman', 'serif'],
+              body: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
   </head>
-  <body>
-    <div class="wrap">
-      <header class="site-header">
+  <body
+    class="min-h-screen overflow-x-hidden bg-void bg-fixed bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,#1a1208_0%,#060606_55%)] font-body leading-normal text-ink"
+  >
+    <div class="mx-auto max-w-[1280px] px-5 pb-16 pt-7">
+      <header class="mb-4 flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-4">
         <div>
-          <h1 class="site-title">PoE2 Flip Scanner</h1>
-          <p class="site-subtitle">Currency Exchange opportunities, computed from poe.ninja data — verify live in-game before trading.</p>
+          <h1
+            class="m-0 bg-gradient-to-b from-goldBright via-gold to-bronzeDark bg-clip-text text-[22px] font-display font-bold uppercase tracking-wide text-transparent drop-shadow-[0_1px_0_#201700] md:text-[34px]"
+          >
+            PoE2 Flip Scanner
+          </h1>
+          <p class="mt-1 text-xs text-inkDim md:text-sm">
+            Currency Exchange opportunities, computed from poe.ninja data — verify live in-game before trading.
+          </p>
         </div>
-        <div class="meta-bar" id="metaBar"></div>
+        <div class="flex flex-wrap gap-x-4 gap-y-2 text-xs text-inkDim md:gap-x-6 md:text-sm" id="metaBar"></div>
       </header>
 
-      <p class="freshness-note">
+      <p class="mb-4 border-l-2 border-bronzeDark py-0.5 pl-3 text-xs leading-relaxed text-inkFaint">
         This data is only as fresh as its last fetch, shown above, and poe.ninja's own prices already lag the live market by a bit.
         Treat these numbers as a shortlist, not ground truth — always check the real rate in-game before trading.
       </p>
 
-      <div id="statusBox" class="status-box" hidden></div>
+      <div id="statusBox" class="mb-4 rounded-md border border-line bg-panel px-[18px] py-4 text-inkDim" hidden></div>
 
-      <section class="controls" id="controls" hidden>
-        <div class="field">
-          <label for="searchInput">Search item</label>
-          <input type="text" id="searchInput" placeholder="e.g. Omen, Essence..." />
+      <section class="mb-4 flex flex-col items-stretch gap-3 rounded-lg border border-line bg-panel p-4 md:flex-row md:flex-wrap md:items-center" id="controls" hidden>
+        <div class="flex flex-col gap-1 md:flex-[1_1_150px]">
+          <label class="text-xs uppercase tracking-wide text-inkFaint" for="searchInput">Search item</label>
+          <input
+            class="w-full min-w-0 rounded border border-lineLight bg-void px-2.5 py-1.5 text-sm text-ink focus:border-gold focus:outline-none"
+            type="text"
+            id="searchInput"
+            placeholder="e.g. Omen, Essence..."
+          />
         </div>
 
-        <div class="field">
-          <label for="categorySelect">Category</label>
-          <select id="categorySelect">
+        <div class="flex flex-col gap-1 md:flex-[1_1_150px]">
+          <label class="text-xs uppercase tracking-wide text-inkFaint" for="categorySelect">Category</label>
+          <select
+            class="w-full min-w-0 rounded border border-lineLight bg-void px-2.5 py-1.5 text-sm text-ink focus:border-gold focus:outline-none"
+            id="categorySelect"
+          >
             <option value="">All categories</option>
           </select>
         </div>
 
-        <div class="field">
-          <label for="minVolumeInput">Min volume (main currency)</label>
-          <input type="number" id="minVolumeInput" value="0" min="0" step="0.1" />
+        <div class="flex flex-col gap-1 md:flex-[1_1_150px]">
+          <label class="text-xs uppercase tracking-wide text-inkFaint" for="minVolumeInput">Min volume (main currency)</label>
+          <input
+            class="w-full min-w-0 rounded border border-lineLight bg-void px-2.5 py-1.5 text-sm text-ink focus:border-gold focus:outline-none"
+            type="number"
+            id="minVolumeInput"
+            value="0"
+            min="0"
+            step="0.1"
+          />
         </div>
 
-        <div class="field">
-          <label for="maxEntryCostInput">Max entry cost (main currency)</label>
-          <input type="number" id="maxEntryCostInput" placeholder="no limit" min="0" step="0.1" />
+        <div class="flex flex-col gap-1 md:flex-[1_1_150px]">
+          <label class="text-xs uppercase tracking-wide text-inkFaint" for="maxEntryCostInput">Max entry cost (main currency)</label>
+          <input
+            class="w-full min-w-0 rounded border border-lineLight bg-void px-2.5 py-1.5 text-sm text-ink focus:border-gold focus:outline-none"
+            type="number"
+            id="maxEntryCostInput"
+            placeholder="no limit"
+            min="0"
+            step="0.1"
+          />
         </div>
 
-        <div class="field checkbox-field" style="margin-top: 16px">
+        <div class="flex flex-row items-center gap-1.5 md:mt-4 md:flex-[1_1_150px]">
           <input type="checkbox" id="watchlistOnly" />
-          <label for="watchlistOnly">Watchlist only</label>
+          <label class="text-sm text-inkDim" for="watchlistOnly">Watchlist only</label>
         </div>
 
-        <div class="spacer"></div>
+        <div class="hidden flex-1 md:block"></div>
 
-        <div class="result-count" id="resultCount"></div>
+        <div class="text-right text-xs text-inkFaint md:text-sm" id="resultCount"></div>
       </section>
 
-      <div class="table-scroll">
-        <table>
-          <thead>
+      <div class="md:rounded-lg md:border md:border-line md:bg-panel">
+        <table class="block w-full border-collapse text-sm md:table">
+          <thead class="hidden md:table-header-group">
             <tr>
-              <th class="sortable" data-sort="item">Item</th>
-              <th class="sortable num" data-sort="entryCostInMainCurrency">Entry cost</th>
-              <th class="sortable num" data-sort="volumeInMainCurrency">Volume</th>
-              <th class="sortable num" data-sort="recentChangePct">Recent Δ%</th>
-              <th class="sortable num" data-sort="flipScore">Flip score</th>
-              <th class="sortable num" data-sort="profitPer100kGold">Profit/100k gold</th>
+              <th class="cursor-pointer select-none whitespace-nowrap border-b border-lineLight bg-panelRaised px-3 py-2.5 text-left text-[11px] uppercase tracking-wide text-sand hover:text-gold" data-sort="item">
+                Item
+              </th>
+              <th class="cursor-pointer select-none whitespace-nowrap border-b border-lineLight bg-panelRaised px-3 py-2.5 text-right text-[11px] uppercase tracking-wide text-sand hover:text-gold" data-sort="entryCostInMainCurrency">
+                Entry cost
+              </th>
+              <th class="cursor-pointer select-none whitespace-nowrap border-b border-lineLight bg-panelRaised px-3 py-2.5 text-right text-[11px] uppercase tracking-wide text-sand hover:text-gold" data-sort="volumeInMainCurrency">
+                Volume
+              </th>
+              <th class="cursor-pointer select-none whitespace-nowrap border-b border-lineLight bg-panelRaised px-3 py-2.5 text-right text-[11px] uppercase tracking-wide text-sand hover:text-gold" data-sort="recentChangePct">
+                Recent Δ%
+              </th>
+              <th class="cursor-pointer select-none whitespace-nowrap border-b border-lineLight bg-panelRaised px-3 py-2.5 text-right text-[11px] uppercase tracking-wide text-sand hover:text-gold" data-sort="flipScore">
+                Flip score
+              </th>
+              <th class="cursor-pointer select-none whitespace-nowrap border-b border-lineLight bg-panelRaised px-3 py-2.5 text-right text-[11px] uppercase tracking-wide text-sand hover:text-gold" data-sort="profitPer100kGold">
+                Profit/100k gold
+              </th>
             </tr>
           </thead>
-          <tbody id="resultsBody">
-            <tr class="empty-row">
-              <td colspan="6">Loading opportunities...</td>
+          <tbody class="block md:table-row-group" id="resultsBody">
+            <tr class="block md:table-row">
+              <td class="block px-3 py-8 text-center text-inkFaint md:table-cell" colspan="6">Loading opportunities...</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <p class="footnote" id="footnote"></p>
+      <p class="mt-4 text-xs leading-relaxed text-inkFaint" id="footnote"></p>
     </div>
 
     <script type="module" src="app.js"></script>

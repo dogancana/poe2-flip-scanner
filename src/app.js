@@ -24,8 +24,10 @@ const el = {
   resultCount: document.getElementById('resultCount'),
   resultsBody: document.getElementById('resultsBody'),
   footnote: document.getElementById('footnote'),
-  headers: document.querySelectorAll('thead th.sortable'),
+  headers: document.querySelectorAll('thead th[data-sort]'),
 };
+
+const STATUS_BOX_BASE = 'mb-4 rounded-md border px-[18px] py-4';
 
 async function loadData() {
   for (const url of DATA_URLS) {
@@ -42,7 +44,7 @@ async function loadData() {
 
 function showError(message) {
   el.statusBox.hidden = false;
-  el.statusBox.classList.add('error');
+  el.statusBox.className = `${STATUS_BOX_BASE} border-badDim bg-panel text-[#ffb3af]`;
   el.statusBox.innerHTML = message;
 }
 
@@ -63,10 +65,10 @@ function formatAbsoluteTime(iso) {
 
 function renderMeta(data) {
   const parts = [
-    `<span><strong>League:</strong> ${data.league}</span>`,
-    `<span><strong>Main currency:</strong> ${data.mainCurrency}</span>`,
-    `<span title="${formatAbsoluteTime(data.fetchedAt)}"><strong>Data fetched:</strong> ${formatRelativeTime(data.fetchedAt)} (${formatAbsoluteTime(data.fetchedAt)})</span>`,
-    `<span><strong>Categories:</strong> ${data.categoriesFetched.length}</span>`,
+    `<span><strong class="font-semibold text-sand">League:</strong> ${data.league}</span>`,
+    `<span><strong class="font-semibold text-sand">Main currency:</strong> ${data.mainCurrency}</span>`,
+    `<span title="${formatAbsoluteTime(data.fetchedAt)}"><strong class="font-semibold text-sand">Data fetched:</strong> ${formatRelativeTime(data.fetchedAt)} (${formatAbsoluteTime(data.fetchedAt)})</span>`,
+    `<span><strong class="font-semibold text-sand">Categories:</strong> ${data.categoriesFetched.length}</span>`,
   ];
   el.metaBar.innerHTML = parts.join('');
 }
@@ -127,7 +129,7 @@ function applySort() {
 
 function changeClass(pct) {
   if (pct === null || pct === undefined || pct === 0) return '';
-  return pct > 0 ? 'change-pos' : 'change-neg';
+  return pct > 0 ? 'text-okay' : 'text-bad';
 }
 
 function formatPct(pct) {
@@ -141,28 +143,40 @@ function formatNum(n, digits = 2) {
   return n.toFixed(digits);
 }
 
+// Mobile (default) renders each <tr> as a stacked card and each <td> as a
+// label+value row; md: switches everything back to a normal table via
+// Tailwind's responsive display utilities.
+const ROW_CELL_BASE = 'block border-b border-line py-2.5 last:border-b-0 md:table-cell md:border-b-0 md:py-4';
+const NUM_CELL = `${ROW_CELL_BASE} flex items-center justify-between gap-3 tabular-nums md:justify-end md:px-3 md:text-right`;
+
+function numCell(labelText, valueHtml) {
+  return `<td class="${NUM_CELL}"><span class="text-[11px] uppercase tracking-wide text-inkFaint md:hidden">${labelText}</span><span>${valueHtml}</span></td>`;
+}
+
 function render() {
   const mainCurrency = currentMainCurrency || '';
   el.resultCount.textContent = `${state.filtered.length} of ${state.all.length} shown`;
 
   if (state.filtered.length === 0) {
-    el.resultsBody.innerHTML = '<tr class="empty-row"><td colspan="6">No candidates match the current filters.</td></tr>';
+    el.resultsBody.innerHTML =
+      '<tr class="block md:table-row"><td class="block px-3 py-8 text-center text-inkFaint md:table-cell" colspan="6">No candidates match the current filters.</td></tr>';
     return;
   }
 
   el.resultsBody.innerHTML = state.filtered
     .map((r) => {
+      const star = r.watchlisted ? ' <span class="text-gold">★</span>' : '';
       return `
-        <tr>
-          <td class="item-cell">
-            <div class="item-name${r.watchlisted ? ' watchlisted' : ''}" title="${r.item}">${r.item}</div>
-            <div class="pair-text" title="${r.direction}">${r.direction}</div>
+        <tr class="mb-3 block rounded-lg border border-line bg-panel px-4 last:mb-0 md:mb-0 md:table-row md:rounded-none md:border-0 md:bg-transparent md:px-0 md:hover:bg-rowHover">
+          <td class="${ROW_CELL_BASE} pt-3.5 md:max-w-[420px] md:px-3 md:pt-4" title="${r.item}">
+            <div class="truncate text-base font-semibold text-ink md:truncate">${r.item}${star}</div>
+            <div class="mt-1 whitespace-normal text-xs text-inkDim md:truncate" title="${r.direction}">${r.direction}</div>
           </td>
-          <td class="num" data-label="Entry cost">${formatNum(r.entryCostInMainCurrency)} ${mainCurrency}</td>
-          <td class="num" data-label="Volume">${formatNum(r.volumeInMainCurrency)}</td>
-          <td class="num ${changeClass(r.recentChangePct)}" data-label="Recent &Delta;%">${formatPct(r.recentChangePct)}</td>
-          <td class="num" data-label="Flip score">${formatNum(r.flipScore, 1)}</td>
-          <td class="num" data-label="Profit/100k gold">${formatNum(r.profitPer100kGold, 3)}</td>
+          ${numCell('Entry cost', `${formatNum(r.entryCostInMainCurrency)} ${mainCurrency}`)}
+          ${numCell('Volume', formatNum(r.volumeInMainCurrency))}
+          ${numCell('Recent &Delta;%', `<span class="${changeClass(r.recentChangePct)}">${formatPct(r.recentChangePct)}</span>`)}
+          ${numCell('Flip score', formatNum(r.flipScore, 1))}
+          ${numCell('Profit/100k gold', formatNum(r.profitPer100kGold, 3))}
         </tr>`;
     })
     .join('');
@@ -174,7 +188,7 @@ function updateSortIndicators() {
     if (existing) existing.remove();
     if (th.dataset.sort === state.sortKey) {
       const arrow = document.createElement('span');
-      arrow.className = 'sort-arrow';
+      arrow.className = 'sort-arrow ml-1 text-[10px] text-gold';
       arrow.textContent = state.sortDir === 'asc' ? '▲' : '▼';
       th.appendChild(arrow);
     }
@@ -226,11 +240,12 @@ async function main() {
   const loaded = await loadData();
   if (!loaded) {
     showError(
-      'Could not load opportunity data. Run <code>npm run poc</code> from the repo root first, ' +
-        'then serve this project from the repo root (e.g. <code>python3 -m http.server</code>) and open ' +
-        '<code>/src/index.html</code>.',
+      'Could not load opportunity data. Run <code class="rounded bg-void px-1.5 py-px text-gold">npm run poc</code> from the repo root first, ' +
+        'then serve this project from the repo root (e.g. <code class="rounded bg-void px-1.5 py-px text-gold">python3 -m http.server</code>) and open ' +
+        '<code class="rounded bg-void px-1.5 py-px text-gold">/src/index.html</code>.',
     );
-    el.resultsBody.innerHTML = '<tr class="empty-row"><td colspan="6">No data loaded.</td></tr>';
+    el.resultsBody.innerHTML =
+      '<tr class="block md:table-row"><td class="block px-3 py-8 text-center text-inkFaint md:table-cell" colspan="6">No data loaded.</td></tr>';
     return;
   }
 
