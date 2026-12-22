@@ -37,11 +37,15 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        # npm ci occasionally hits "Exit handler never called!" (a known
-        # npm CLI bug, usually a flaky registry call) but still exits 0,
-        # leaving node_modules incomplete. So don't trust the exit code —
-        # verify the CLI binary we actually need is present, and retry if not.
+        # Tailwind v4's @tailwindcss/oxide ships ~10 platform-specific
+        # optional native binaries, and npm's bundled-with-Node CLI has a
+        # long-standing "Exit handler never called!" bug when resolving
+        # those — it still exits 0, leaving node_modules incomplete. A
+        # newer npm fixes it, so upgrade first; also don't trust the exit
+        # code, verify the binary we actually need is present and retry.
         run: |
+          npm install -g npm@latest
+          npm --version
           for attempt in 1 2 3; do
             npm ci --no-audit --no-fund
             if [ -x node_modules/.bin/tailwindcss ]; then
