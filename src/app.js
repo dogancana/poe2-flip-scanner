@@ -57,11 +57,15 @@ function formatRelativeTime(iso) {
   return `${Math.round(hours / 24)}d ago`;
 }
 
+function formatAbsoluteTime(iso) {
+  return new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+}
+
 function renderMeta(data) {
   const parts = [
     `<span><strong>League:</strong> ${data.league}</span>`,
     `<span><strong>Main currency:</strong> ${data.mainCurrency}</span>`,
-    `<span><strong>Updated:</strong> ${formatRelativeTime(data.fetchedAt)}</span>`,
+    `<span title="${formatAbsoluteTime(data.fetchedAt)}"><strong>Data fetched:</strong> ${formatRelativeTime(data.fetchedAt)} (${formatAbsoluteTime(data.fetchedAt)})</span>`,
     `<span><strong>Categories:</strong> ${data.categoriesFetched.length}</span>`,
   ];
   el.metaBar.innerHTML = parts.join('');

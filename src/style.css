@@ -97,6 +97,15 @@ body {
   font-weight: 600;
 }
 
+.freshness-note {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-faint);
+  border-left: 2px solid var(--bronze-dark);
+  padding: 2px 0 2px 12px;
+  margin: 14px 0 18px;
+}
+
 /* ---------- Status / errors ---------- */
 
 .status-box {
