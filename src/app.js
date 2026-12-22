@@ -44,7 +44,7 @@ async function loadData() {
 
 function showError(message) {
   el.statusBox.hidden = false;
-  el.statusBox.className = `${STATUS_BOX_BASE} border-badDim bg-panel text-[#ffb3af]`;
+  el.statusBox.className = `${STATUS_BOX_BASE} border-bad-dim bg-panel text-[#ffb3af]`;
   el.statusBox.innerHTML = message;
 }
 
@@ -150,7 +150,7 @@ const ROW_CELL_BASE = 'block border-b border-line py-2.5 last:border-b-0 md:tabl
 const NUM_CELL = `${ROW_CELL_BASE} flex items-center justify-between gap-3 tabular-nums md:justify-end md:px-3 md:text-right`;
 
 function numCell(labelText, valueHtml) {
-  return `<td class="${NUM_CELL}"><span class="text-[11px] uppercase tracking-wide text-inkFaint md:hidden">${labelText}</span><span>${valueHtml}</span></td>`;
+  return `<td class="${NUM_CELL}"><span class="text-[11px] uppercase tracking-wide text-ink-faint md:hidden">${labelText}</span><span>${valueHtml}</span></td>`;
 }
 
 function render() {
@@ -159,7 +159,7 @@ function render() {
 
   if (state.filtered.length === 0) {
     el.resultsBody.innerHTML =
-      '<tr class="block md:table-row"><td class="block px-3 py-8 text-center text-inkFaint md:table-cell" colspan="6">No candidates match the current filters.</td></tr>';
+      '<tr class="block md:table-row"><td class="block px-3 py-8 text-center text-ink-faint md:table-cell" colspan="6">No candidates match the current filters.</td></tr>';
     return;
   }
 
@@ -167,10 +167,10 @@ function render() {
     .map((r) => {
       const star = r.watchlisted ? ' <span class="text-gold">★</span>' : '';
       return `
-        <tr class="mb-3 block rounded-lg border border-line bg-panel px-4 last:mb-0 md:mb-0 md:table-row md:rounded-none md:border-0 md:bg-transparent md:px-0 md:hover:bg-rowHover">
+        <tr class="mb-3 block rounded-lg border border-line bg-panel px-4 last:mb-0 md:mb-0 md:table-row md:rounded-none md:border-0 md:bg-transparent md:px-0 md:hover:bg-row-hover">
           <td class="${ROW_CELL_BASE} pt-3.5 md:max-w-[420px] md:px-3 md:pt-4" title="${r.item}">
             <div class="truncate text-base font-semibold text-ink md:truncate">${r.item}${star}</div>
-            <div class="mt-1 whitespace-normal text-xs text-inkDim md:truncate" title="${r.direction}">${r.direction}</div>
+            <div class="mt-1 whitespace-normal text-xs text-ink-dim md:truncate" title="${r.direction}">${r.direction}</div>
           </td>
           ${numCell('Entry cost', `${formatNum(r.entryCostInMainCurrency)} ${mainCurrency}`)}
           ${numCell('Volume', formatNum(r.volumeInMainCurrency))}
@@ -245,7 +245,7 @@ async function main() {
         '<code class="rounded bg-void px-1.5 py-px text-gold">/src/index.html</code>.',
     );
     el.resultsBody.innerHTML =
-      '<tr class="block md:table-row"><td class="block px-3 py-8 text-center text-inkFaint md:table-cell" colspan="6">No data loaded.</td></tr>';
+      '<tr class="block md:table-row"><td class="block px-3 py-8 text-center text-ink-faint md:table-cell" colspan="6">No data loaded.</td></tr>';
     return;
   }
 

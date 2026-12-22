@@ -7,6 +7,12 @@
     "node": ">=18"
   },
   "scripts": {
-    "poc": "node scripts/poc/run.mjs"
+    "poc": "node scripts/poc/run.mjs",
+    "build:css": "tailwindcss -i ./src/tailwind.css -o ./src/style.css --minify",
+    "watch:css": "tailwindcss -i ./src/tailwind.css -o ./src/style.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
   }
 }
