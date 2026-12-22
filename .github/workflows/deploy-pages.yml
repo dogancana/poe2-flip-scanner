@@ -37,7 +37,21 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        # npm ci occasionally hits "Exit handler never called!" (a known
+        # npm CLI bug, usually a flaky registry call) but still exits 0,
+        # leaving node_modules incomplete. So don't trust the exit code —
+        # verify the CLI binary we actually need is present, and retry if not.
+        run: |
+          for attempt in 1 2 3; do
+            npm ci --no-audit --no-fund
+            if [ -x node_modules/.bin/tailwindcss ]; then
+              break
+            fi
+            echo "install incomplete after attempt $attempt/3, retrying..."
+            rm -rf node_modules
+            sleep 5
+          done
+          test -x node_modules/.bin/tailwindcss
 
       - name: Build CSS
         run: npm run build:css
