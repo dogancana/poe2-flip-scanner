@@ -44,7 +44,7 @@ jobs:
         # newer npm fixes it, so upgrade first; also don't trust the exit
         # code, verify the binary we actually need is present and retry.
         run: |
-          npm install -g npm@latest
+          npm install -g npm@11
           npm --version
           for attempt in 1 2 3; do
             npm ci --no-audit --no-fund
